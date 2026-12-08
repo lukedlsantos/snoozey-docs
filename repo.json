@@ -1,0 +1,13 @@
+{
+  "name": "snoozey-docs",
+  "description": "Claude Code skill that makes proposals, one-pagers and decks as clean HTML first, PDF on request.",
+  "topics": [
+    "claude-code",
+    "agent-skills",
+    "documents",
+    "presentations",
+    "proposals",
+    "html",
+    "pdf"
+  ]
+}

@@ -1,0 +1,190 @@
+/* snoozey docs and decks. One file for both formats: <body class="doc"> prints on US Letter, <body class="deck"> prints 16:9 slides.
+   Brand tokens are filled in from the brand folder when the skill is built. Rules baked in: no shades or glows behind text,
+   no chip/pill/kicker tags, no decorative 01/02/03 numbers. */
+
+@font-face { font-family: "Inter Tight"; font-weight: 400; font-display: swap; src: url(fonts/inter-tight-latin-400-v5.3.0.woff2) format("woff2"); }
+@font-face { font-family: "Inter Tight"; font-weight: 500; font-display: swap; src: url(fonts/inter-tight-latin-500-v5.3.0.woff2) format("woff2"); }
+@font-face { font-family: "Inter Tight"; font-weight: 600; font-display: swap; src: url(fonts/inter-tight-latin-600-v5.3.0.woff2) format("woff2"); }
+@font-face { font-family: "Inter Tight"; font-weight: 800; font-display: swap; src: url(fonts/inter-tight-latin-800-v5.3.0.woff2) format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-weight: 400; font-display: swap; src: url(fonts/geist-mono-latin-400-v5.3.0.woff2) format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-weight: 500; font-display: swap; src: url(fonts/geist-mono-latin-500-v5.3.0.woff2) format("woff2"); }
+
+:root {
+  --paper: #f5f2f6; --paper-2: #ece7f0; --paper-3: #e1dbe8;
+  --ink: #1b1830; --ink-2: #110f1f; --ink-3: #221e3a;
+  --mist: #938ea6; --mist-2: #615c75;
+  --accent: #7d6bea; --accent-soft: #bcaef7; --highlight: #ffd27d; --alert: #f76b8a;
+  --sky: linear-gradient(180deg, #ab9ef3 0%, #f0a8cf 58%, #ffbf86 100%);
+  --sky-side: linear-gradient(90deg, #ab9ef3 0%, #f0a8cf 58%, #ffbf86 100%);
+  --r-card: 16px; --r-panel: 24px;
+}
+
+/* deck tokens: start */
+/* Shared by every deck this kit makes (the client SEO deck uses the same docs deck). Change sizes here only. */
+:root {
+  --d-w: 1280px; --d-h: 720px;
+  --d-h1: 68px; --d-h2: 40px; --d-h3: 24px; --d-lede: 24px; --d-body: 20px;
+  --d-small: 17px; --d-label: 15px; --d-foot: 14px; --d-foot-mark: 20px; --d-cover-mark: 35px; --d-stat: 60px;
+  --d-pad: 56px 72px 76px; --d-side: 72px; --d-foot-bottom: 26px; --d-radius: 20px;
+  --d-bar-w: 56px; --d-bar-h: 6px; --d-bar-gap: 18px; --d-title-gap: 22px;
+  --d-gap: 16px; --d-card-pad: 24px; --d-card-radius: 18px;
+}
+/* deck tokens: end */
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0; color: var(--ink); background: #fff;
+  font: 400 10.5pt/1.5 'Inter Tight', system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+}
+p { margin: 0 0 .6em; }
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+b, strong { font-weight: 600; }
+code, .mono { font: 400 .86em/1.35 'Geist Mono', ui-monospace, monospace; color: var(--mist-2); }
+
+/* ---------- Wordmark (static here; the brand sets its look) ---------- */
+.wordmark { display: inline-flex; align-items: baseline; font-weight: 600; letter-spacing: -.055em; line-height: 1; font-size: 20pt; color: var(--ink); }
+.wordmark .z { display: inline-block; margin: 0 .02em; color: #ffd27d; text-shadow: 0 .06em 0 #1b1830; transform: rotate(-6deg); }
+
+/* ---------- Headings ---------- */
+h1, h2, h3 { margin: 0; color: var(--ink); }
+h1 { font-weight: 600; letter-spacing: -.045em; line-height: 1.02; }
+h2 { font-weight: 600; font-size: 16pt; letter-spacing: -.03em; line-height: 1.15; margin: 1.6em 0 .45em; }
+h2::before { content: ""; display: block; width: 44px; height: 5px; border-radius: 3px; background: var(--sky-side); margin-bottom: .55em; }
+h3 { font-weight: 600; font-size: 11.5pt; letter-spacing: -.015em; margin: 1.1em 0 .35em; }
+.lede { font-size: 12.5pt; line-height: 1.45; color: var(--ink); max-width: 44em; }
+.muted { color: var(--mist-2); }
+.small { font-size: .88em; }
+
+/* ---------- Cover band (sky gradient, ink text on top, no overlay) ---------- */
+.cover { background: var(--sky); border-radius: var(--r-panel); padding: 26px 30px 30px; margin-bottom: 22px; }
+.cover .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; font-size: 9.5pt; }
+.cover h1 { font-size: 34pt; margin: 34px 0 10px; }
+.cover .sub { font-size: 12.5pt; max-width: 36em; margin: 0; }
+
+/* ---------- Cards and callouts ---------- */
+.card { background: var(--paper); border-radius: var(--r-card); padding: 14px 16px; break-inside: avoid; }
+.card > :last-child { margin-bottom: 0; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.grid-2 > .card h3, .grid-3 > .card h3 { margin-top: 0; }
+.panel-ink { background: var(--ink); color: var(--paper); border-radius: var(--r-card); padding: 16px 18px; break-inside: avoid; }
+.panel-ink h3 { color: var(--highlight); margin-top: 0; }
+.panel-ink a { color: var(--accent-soft); }
+.panel-ink code { color: var(--accent-soft); }
+.callout { border-left: 4px solid var(--accent); background: var(--paper); border-radius: 0 12px 12px 0; padding: 10px 14px; break-inside: avoid; }
+.callout > :last-child { margin-bottom: 0; }
+
+/* Plain-language "what this means" line, used under a heading. */
+.means { font-size: 11.5pt; margin: 0 0 .8em; }
+
+/* ---------- Lists ---------- */
+ul { margin: .3em 0 .8em 1.1em; padding: 0; }
+li { margin: .25em 0; }
+li::marker { color: var(--accent); }
+
+/* ---------- Tables ---------- */
+.table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 9.6pt; margin: .4em 0 1em; border: 1px solid var(--paper-3); border-radius: 12px; overflow: hidden; }
+.table th, .table td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--paper-3); }
+.table th { background: var(--paper-2); font-weight: 600; }
+.table tr:last-child td { border-bottom: 0; }
+.table tr { break-inside: avoid; }
+.table .gap { color: #b23a5a; }
+
+/* ---------- Flowcharts (HTML only, print-safe, wrap on narrow widths) ----------
+   <div class="flow">           left to right
+   <div class="flow down">      top to bottom
+   Each .step holds a <b> title and an optional <span> line. Arrows are drawn between steps.
+   .step.key  = the step that matters most (ink).  .step.end = the outcome (sky).
+   A fork:   <div class="fork"><div class="step">..</div><div class="step">..</div></div> as one item in the flow. */
+.flow { display: flex; align-items: center; gap: 0; margin: .6em 0 1em; break-inside: avoid; }
+.flow > .step, .flow > .fork { flex: 1 1 0; min-width: 0; }
+.step { background: #fff; border: 1.5px solid var(--paper-3); border-radius: 14px; padding: 10px 12px; font-size: 9.6pt; line-height: 1.35; }
+.step b { display: block; font-size: 10.4pt; letter-spacing: -.01em; margin-bottom: 2px; }
+.step span { color: var(--mist-2); }
+.step.key { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.step.key span { color: var(--accent-soft); }
+.step.end { background: var(--sky-side); border-color: transparent; }
+.step.end span { color: var(--ink); }
+.flow > * + .step, .flow > * + .fork { position: relative; margin-left: 30px; }
+.flow > * + .step::before, .flow > * + .fork::before {
+  content: ""; position: absolute; left: -26px; top: 50%; width: 22px; height: 14px; transform: translateY(-50%);
+  background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 14'%3E%3Cpath d='M1 7h18M14 2l5 5-5 5' fill='none' stroke='%237d6bea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.fork { display: flex; flex-direction: column; gap: 8px; }
+.fork > .step { flex: 1; }
+.fork-label { font-size: 8.8pt; color: var(--mist-2); margin: 0 0 -4px 2px; }
+.flow.down { flex-direction: column; max-width: 34em; }
+.flow.down > * + .step, .flow.down > * + .fork { margin-left: 0; margin-top: 26px; }
+.flow.down > * + .step::before, .flow.down > * + .fork::before { left: 50%; top: -22px; transform: translateX(-50%) rotate(90deg); }
+.flow.down > .fork { flex-direction: row; }
+
+/* ---------- Footer ---------- */
+.foot { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5em; margin-top: 26px; padding-top: 10px; border-top: 1px solid var(--paper-3); color: var(--mist-2); font-size: 8.8pt; break-inside: avoid; }
+.foot .wordmark { font-size: 13pt; }
+
+/* =================== DOC (US Letter) =================== */
+body.doc main { max-width: 860px; margin: 0 auto; padding: 32px 36px 44px; }
+@media print {
+  body.doc main { max-width: none; padding: 0; }
+  h2, h3 { break-after: avoid; }
+  .page-break { break-before: page; }
+}
+@page { size: Letter; margin: 13mm 14mm 12mm; }
+
+/* =================== DECK (16:9 slides) ===================
+   Sizes and spacing come from the shared deck tokens above, so these decks and the SEO client deck match. */
+body.deck { background: var(--paper-3); }
+body.deck .slide {
+  width: var(--d-w); height: var(--d-h); margin: 24px auto; position: relative; overflow: hidden;
+  background: var(--paper); border-radius: var(--d-radius); padding: var(--d-pad); font-size: var(--d-body); line-height: 1.45;
+  display: flex; flex-direction: column;
+}
+body.deck .slide h1 { font-size: var(--d-h1); }
+body.deck .slide h2 { font-size: var(--d-h2); margin: 0 0 var(--d-title-gap); }
+body.deck .slide h2::before { width: var(--d-bar-w); height: var(--d-bar-h); margin-bottom: var(--d-bar-gap); }
+body.deck .slide h3 { font-size: var(--d-h3); }
+body.deck .slide .lede { font-size: var(--d-lede); line-height: 1.35; max-width: 44ch; margin: 0; }
+body.deck .slide .meta { font-size: var(--d-label); margin: 0; }
+body.deck .slide .small, body.deck .slide .muted.small { font-size: var(--d-label); }
+body.deck .slide .step { font-size: var(--d-small); padding: 16px 18px; }
+body.deck .slide .step b { font-size: 19px; }
+body.deck .slide .table { font-size: var(--d-small); }
+body.deck .slide .grid-2, body.deck .slide .grid-3 { gap: var(--d-gap); }
+body.deck .slide .card { padding: var(--d-card-pad); border-radius: var(--d-card-radius); background: #fff; }
+body.deck .slide .panel-ink { padding: var(--d-card-pad); border-radius: var(--d-card-radius); }
+body.deck .slide.cover-slide { background: var(--sky); justify-content: space-between; padding-bottom: 56px; }
+body.deck .slide.cover-slide .wordmark { font-size: var(--d-cover-mark); }
+body.deck .slide.cover-slide h1 { margin: 0 0 20px; max-width: 24ch; }
+body.deck .slide.dark { background: var(--ink); color: var(--paper); }
+body.deck .slide.dark h2, body.deck .slide.dark h3 { color: var(--paper); }
+body.deck .slide .slide-foot { position: absolute; left: var(--d-side); right: var(--d-side); bottom: var(--d-foot-bottom); display: flex; justify-content: space-between; align-items: baseline; font-size: var(--d-foot); color: var(--mist-2); }
+body.deck .slide .slide-foot .wordmark { font-size: var(--d-foot-mark); }
+body.deck .slide.dark .slide-foot { color: var(--mist); }
+body.deck .slide.dark .slide-foot .wordmark { color: var(--paper); }
+/* Narrower than a slide: stack as cards, the same as the SEO client deck. The interactive version
+   (html.deck) always shows the full slide, scaled to the window. */
+@media screen and (max-width: 1327px) {
+  html:not(.deck) body.deck { background: var(--paper); }
+  html:not(.deck) body.deck .slide { width: auto; height: auto; margin: 12px 16px; padding: 28px 22px 60px; border-radius: 18px; background: #fff; font-size: 17px; overflow: visible; }
+  html:not(.deck) body.deck .slide.cover-slide { background: var(--sky); gap: 28px; }
+  html:not(.deck) body.deck .slide.dark { background: var(--ink); }
+  html:not(.deck) body.deck .slide h1 { font-size: 38px; }
+  html:not(.deck) body.deck .slide h2 { font-size: 27px; }
+  html:not(.deck) body.deck .slide h3 { font-size: 19px; }
+  html:not(.deck) body.deck .slide .lede { font-size: 19px; }
+  html:not(.deck) body.deck .slide .card { background: var(--paper); }
+  html:not(.deck) body.deck .slide .grid-2, html:not(.deck) body.deck .slide .grid-3 { grid-template-columns: 1fr; }
+  html:not(.deck) body.deck .slide .table { font-size: 15px; display: block; overflow-x: auto; }
+  html:not(.deck) body.deck .slide .flow { flex-direction: column; align-items: stretch; }
+  html:not(.deck) body.deck .slide .flow > * + .step, html:not(.deck) body.deck .slide .flow > * + .fork { margin-left: 0; margin-top: 26px; }
+  html:not(.deck) body.deck .slide .flow > * + .step::before, html:not(.deck) body.deck .slide .flow > * + .fork::before { left: 50%; top: -22px; transform: translateX(-50%) rotate(90deg); }
+  html:not(.deck) body.deck .slide .slide-foot { left: 22px; right: 22px; bottom: 18px; gap: 16px; }
+}
+/* Named page, so a deck prints one slide per 16:9 page while docs keep Letter. */
+@page slide { size: 1280px 720px; margin: 0; }
+@media print {
+  body.deck { background: none; }
+  body.deck .slide { page: slide; margin: 0; border-radius: 0; break-after: page; }
+}

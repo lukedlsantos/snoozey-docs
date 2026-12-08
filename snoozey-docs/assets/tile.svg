@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ab9ef3"/>
+      <stop offset=".6" stop-color="#f0a8cf"/>
+      <stop offset="1" stop-color="#ffbf86"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#bg)"/>
+  <!-- The wordmark's z: butter with a thin ink drop, slightly tilted like the swaying logo z. -->
+  <g transform="rotate(-6 16 16)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.2">
+    <path d="M9.5 9.5h13l-13 13h13" stroke="#1b1830" transform="translate(0 1.4)"/>
+    <path d="M9.5 9.5h13l-13 13h13" stroke="#ffd27d"/>
+  </g>
+</svg>
